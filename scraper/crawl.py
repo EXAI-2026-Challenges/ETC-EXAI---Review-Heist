@@ -148,7 +148,7 @@ def main() -> None:
     ap.add_argument("--db", default="data/heist.db")
     ap.add_argument("--raw", default="data/raw")
     ap.add_argument("--max-pages", type=int)
-    ap.add_argument("--min-interval", type=float, default=1.0, help="seconds between requests")
+    ap.add_argument("--min-interval", type=float, default=3.0, help="seconds between requests")
     ap.add_argument("--reveal-collapsed", action="store_true")
     ap.add_argument("--browser", choices=["none", "firefox", "chromium"], default="firefox",
                     help="run API calls inside a real browser via Playwright (none = plain httpx)")

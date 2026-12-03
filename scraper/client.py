@@ -5,6 +5,7 @@ from __future__ import annotations
 import json as jsonlib
 import logging
 import os
+import random
 import re
 import time
 from typing import Any
@@ -54,9 +55,9 @@ class HeistClient:
         base_url: str | None = None,
         email: str | None = None,
         password: str | None = None,
-        min_interval: float = 1.0,
+        min_interval: float = 3.0,
         timeout: float = 30.0,
-        max_interval: float = 6.0,
+        max_interval: float = 15.0,
     ):
         base_url = base_url or os.environ.get("HEIST_BASE_URL") or DEFAULT_BASE_URL
         self.base_url = base_url.rstrip("/")
@@ -77,7 +78,9 @@ class HeistClient:
         self.http.close()
 
     def _throttle(self) -> None:
-        gap = self.min_interval - (time.monotonic() - self._last)
+        # +0-50% jitter so requests never come at a fixed machine rhythm
+        target = self.min_interval * (1 + random.random() * 0.5)
+        gap = target - (time.monotonic() - self._last)
         if gap > 0:
             time.sleep(gap)
         self._last = time.monotonic()
@@ -97,7 +100,8 @@ class HeistClient:
             elif m := re.search(r"[Ww]ait (\d+(?:\.\d+)?)\s*s", text):
                 err.retry_after = float(m.group(1)) + 1.0
             if status == 429:  # back off for good, not just for this call
-                self.min_interval = min(self.min_interval * 1.5, self.max_interval)
+                self.min_interval = min(self.min_interval * 2, self.max_interval)
+                log.warning("rate limited: min interval now %.1fs", self.min_interval)
             raise err
         return jsonlib.loads(text) if text else {}
 
