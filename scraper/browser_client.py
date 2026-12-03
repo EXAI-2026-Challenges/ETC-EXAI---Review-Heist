@@ -42,13 +42,13 @@ class BrowserClient(HeistClient):
         else:
             self._browser = engine.launch(headless=headless)
             self._ctx = self._browser.new_context()
-        self.page = self._ctx.pages[0] if self._ctx.pages else self._ctx.new_page()
-        self.page.goto(self.base_url + "/", wait_until="domcontentloaded")
+        self._page = self._ctx.pages[0] if self._ctx.pages else self._ctx.new_page()
+        self._page.goto(self.base_url + "/", wait_until="domcontentloaded")
 
     def _send(self, method: str, path: str, json: Any) -> tuple[int, dict, str]:
-        if not self.page.url.startswith(self.base_url):
-            self.page.goto(self.base_url + "/", wait_until="domcontentloaded")
-        r = self.page.evaluate(_FETCH_JS, [method, path, json, int(self.timeout * 1000)])
+        if not self._page.url.startswith(self.base_url):
+            self._page.goto(self.base_url + "/", wait_until="domcontentloaded")
+        r = self._page.evaluate(_FETCH_JS, [method, path, json, int(self.timeout * 1000)])
         return r["status"], r["headers"], r["text"]
 
     def close(self) -> None:
