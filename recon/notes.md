@@ -55,3 +55,20 @@ FNV-1a32(flowToken) → r, l; map each `o` through `((o-l) mod 65521) * r^-1 mod
 - [ ] what collapsed cards are
 - [ ] rate-limit threshold, Retry-After header, session lifetime
 - [ ] does bootstrap resume where we left off (server-side position)?
+
+## Confirmed on the real API (2026-12-03, first page through Playwright Firefox)
+- Plain httpx gets **403** on `/session/me` and `/session/login`; the same calls from inside a real
+  browser page work. Scraper uses `scraper/browser_client.py` (no stealth tricks).
+- `archiveSize` = **4449**. Page: `{flowToken, nextCursor, hasMore, layoutVariant, pageSize: 20,
+  cards (25 = 20 real + 5 collapsed), notice, links: {export: "/api/archive/export"}}`.
+- **Collapsed cards are decoys**: copies of real reviews on the page with an out-of-sequence
+  signalCode (e.g. `9549-393F5B` for "Review 20"). Not revealed. ✅ default is right.
+- **Review ID** = reveal `reviewId`, 68-char opaque base64url (51 bytes, likely encrypted). Its
+  tail echoes the signalCode suffix. **Stability across sessions unconfirmed** → coverage report
+  counts `signal_codes_with_several_ids`; must be 0.
+- signalCode = `<4-digit sequence>-<check>`; sequence can skip (Review 6 → 0007).
+- Labels seen so far: `Positive` (card and reveal agree).
+- Pieces carry no separators → join with spaces (preview text confirms "magnifique ,…").
+  Decoy pieces are real-looking sentences (e.g. "Pizza wasn’t great.") → decoder is essential.
+- **Rate limit**: 6 reveals at 0.5 s spacing → `429 {"detail": "Access paused. Wait 9s."}`, no
+  Retry-After header. Client now parses the wait and slows down permanently on each 429.

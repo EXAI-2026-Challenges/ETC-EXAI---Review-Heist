@@ -46,3 +46,18 @@ def test_429_retried_with_retry_after():
         return httpx.Response(200, json={"ok": 1})
 
     assert client_with(h).bootstrap() == {"ok": 1} and n["i"] == 3
+
+
+def test_429_wait_in_body_is_honored_and_slows_down():
+    n = {"i": 0}
+
+    def h(req):
+        n["i"] += 1
+        if n["i"] == 1:
+            return httpx.Response(429, json={"detail": "Access paused. Wait 0s."})
+        return httpx.Response(200, json={"ok": 1})
+
+    c = client_with(h)
+    c.min_interval = 0.01
+    assert c.bootstrap() == {"ok": 1}
+    assert c.min_interval > 0.01  # permanently slower after a 429

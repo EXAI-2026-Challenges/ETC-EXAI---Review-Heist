@@ -31,6 +31,8 @@ def coverage_report(store: Store) -> dict:
         lo, hi = min(nums), max(nums)
         gaps = {"min": lo, "max": hi, "missing_in_range": (hi - lo + 1) - len(set(nums))}
     q = store.conn.execute
+    sig = Counter(json.loads(r["extra"]).get("signal_code") for r in rows)
+    sig.pop(None, None)
     rep = {
         "unique_reviews": n,
         "archive_size": size,
@@ -47,6 +49,8 @@ def coverage_report(store: Store) -> dict:
                               .fetchall()),
         "pages": dict(q("SELECT status, COUNT(*) FROM pages GROUP BY status").fetchall()),
         "numeric_id_gaps": gaps,
+        # >0 means reviewId changes between sessions and coverage is overcounted
+        "signal_codes_with_several_ids": sum(1 for v in sig.values() if v > 1),
         "stop_reasons": store.stop_reasons(),
     }
     return rep

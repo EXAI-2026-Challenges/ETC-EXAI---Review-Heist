@@ -34,7 +34,8 @@ def decode_pieces(flow_token: str, pieces: list[dict], span: int) -> str | None:
     if u < 0 or u > len(pieces):
         return None
     real = [(unmask(int(p["o"])), p["t"]) for p in pieces]
-    return "".join(t for pos, t in sorted(x for x in real if x[0] < u))
+    text = " ".join(t for pos, t in sorted(x for x in real if x[0] < u))
+    return " ".join(text.split())  # real pieces carry no separators; normalize whitespace
 
 
 def encode_pieces(flow_token: str, real: list[str], decoys: list[str]) -> tuple[list[dict], int]:

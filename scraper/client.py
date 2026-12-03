@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json as jsonlib
 import os
+import re
 import time
 from typing import Any
 
@@ -50,14 +51,16 @@ class HeistClient:
         base_url: str | None = None,
         email: str | None = None,
         password: str | None = None,
-        min_interval: float = 0.5,
+        min_interval: float = 1.0,
         timeout: float = 30.0,
+        max_interval: float = 6.0,
     ):
         base_url = base_url or os.environ.get("HEIST_BASE_URL") or DEFAULT_BASE_URL
         self.base_url = base_url.rstrip("/")
         self.email = email or os.environ.get("HEIST_USERNAME")
         self.password = password or os.environ.get("HEIST_PASSWORD")
         self.min_interval = min_interval
+        self.max_interval = max_interval
         self._last = 0.0
         self.http = httpx.Client(
             base_url=self.base_url,
@@ -87,6 +90,10 @@ class HeistClient:
             ra = headers.get("retry-after")
             if ra and ra.isdigit():
                 err.retry_after = float(ra)
+            elif m := re.search(r"[Ww]ait (\d+(?:\.\d+)?)\s*s", text):
+                err.retry_after = float(m.group(1)) + 1.0
+            if status == 429:  # back off for good, not just for this call
+                self.min_interval = min(self.min_interval * 1.5, self.max_interval)
             raise err
         return jsonlib.loads(text) if text else {}
 

@@ -26,3 +26,8 @@ def test_extract_id_prefers_explicit_field():
     assert extract_review_id({"signalCode": "S1"}, {}) == ("S1", "card.signalCode")
     with pytest.raises(ValueError):
         extract_review_id({}, {})
+
+
+def test_pieces_without_separators_are_space_joined():
+    pieces, span = encode_pieces("f", ["Les", "meilleurs 🙏🏻"], ["Pizza wasn’t great."])
+    assert decode_pieces("f", pieces, span) == "Les meilleurs 🙏🏻"
