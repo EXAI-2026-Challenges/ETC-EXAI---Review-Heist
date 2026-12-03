@@ -1,0 +1,14 @@
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+content-type: text/html
+date: Thu, 03 Dec 2026 19:00:51 GMT
+etag: "6b074d55-349"
+last-modified: Wed, 25 Nov 2026 21:04:21 GMT
+referrer-policy: no-referrer
+server: Caddy
+server: nginx
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 841
+
