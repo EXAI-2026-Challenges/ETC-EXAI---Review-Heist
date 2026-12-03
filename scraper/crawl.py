@@ -73,7 +73,17 @@ def crawl(
         try:
             ensure_session(client, store)
             state = client.bootstrap()
-            page_key = store.get_meta("current_page_key", "start")
+            page_key = "start"
+            saved = store.load_checkpoint(VIEW)
+            if saved and saved["cursor"] and not saved["done"]:
+                # A new session restarts at page 1; try jumping to the saved cursor.
+                try:
+                    state = client.page(saved["cursor"], state["flowToken"])
+                    page_key = saved["cursor"]
+                    log.info("resumed at saved cursor")
+                except ApiError as e:
+                    log.warning("could not resume at saved cursor (%s); starting at page 1", e)
+                    state = client.bootstrap()
             while True:
                 raw_path = raw.save("page", state)
                 cards = state.get("cards") or []

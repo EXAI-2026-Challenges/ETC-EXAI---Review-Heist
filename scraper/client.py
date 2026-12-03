@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json as jsonlib
+import logging
 import os
 import re
 import time
@@ -16,7 +17,8 @@ from tenacity import (
     wait_random_exponential,
 )
 
-RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_STATUS = {429, 500, 502, 503, 504, 599}  # 599: timeout or network error
+log = logging.getLogger("client")
 DEFAULT_BASE_URL = "https://heist.etclub.online"
 
 
@@ -40,9 +42,10 @@ def _wait(retry_state) -> float:
     """Honor Retry-After when the server sends it, else exponential backoff + jitter."""
     exc = retry_state.outcome.exception()
     ra = getattr(exc, "retry_after", None)
-    if ra is not None:
-        return ra
-    return wait_random_exponential(multiplier=1, max=60)(retry_state)
+    wait = ra if ra is not None else wait_random_exponential(multiplier=1, max=60)(retry_state)
+    log.warning("retry %d after %s; waiting %.1fs", retry_state.attempt_number,
+                str(exc)[:120], wait)
+    return wait
 
 
 class HeistClient:
@@ -60,6 +63,7 @@ class HeistClient:
         self.email = email or os.environ.get("HEIST_USERNAME")
         self.password = password or os.environ.get("HEIST_PASSWORD")
         self.min_interval = min_interval
+        self.timeout = timeout
         self.max_interval = max_interval
         self._last = 0.0
         self.http = httpx.Client(

@@ -13,11 +13,13 @@ from typing import Any
 from scraper.client import HeistClient
 
 _FETCH_JS = """
-async ([method, path, body]) => {
-  const init = {method, credentials: "include",
+async ([method, path, body, timeoutMs]) => {
+  const init = {method, credentials: "include", signal: AbortSignal.timeout(timeoutMs),
                 headers: {"Content-Type": "application/json", "X-Review-Heist": "web"}};
   if (body !== null) init.body = JSON.stringify(body);
-  const r = await fetch(path, init);
+  let r;
+  try { r = await fetch(path, init); }
+  catch (e) { return {status: 599, headers: {}, text: `network/timeout: ${e}`}; }
   const headers = {};
   r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return {status: r.status, headers, text: await r.text()};
@@ -46,7 +48,7 @@ class BrowserClient(HeistClient):
     def _send(self, method: str, path: str, json: Any) -> tuple[int, dict, str]:
         if not self.page.url.startswith(self.base_url):
             self.page.goto(self.base_url + "/", wait_until="domcontentloaded")
-        r = self.page.evaluate(_FETCH_JS, [method, path, json])
+        r = self.page.evaluate(_FETCH_JS, [method, path, json, int(self.timeout * 1000)])
         return r["status"], r["headers"], r["text"]
 
     def close(self) -> None:
