@@ -1,0 +1,30 @@
+{
+  "name": "clean_extra",
+  "status": "ok",
+  "start": "2026-12-05T18:43:11+00:00",
+  "end": "2026-12-05T18:43:11+00:00",
+  "git": {
+    "commit": "3d55de4ce4d45f4aef172c5640bc8a7e4b333626",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "db": "data/heist.db"
+  },
+  "data": {
+    "extra": {
+      "path": "data/extra/new_reviews.parquet",
+      "sha256": "ae6ed840e8ccc72056eefe30e99f949c5e912150d5b64c9893319129be1bc2af"
+    }
+  },
+  "results": {
+    "n": 295,
+    "dropped_near_dups": 6,
+    "labels": {
+      "Positive": 179,
+      "Negative": 86,
+      "Neutral": 30
+    }
+  }
+}

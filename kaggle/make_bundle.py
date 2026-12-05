@@ -8,6 +8,11 @@ Contents (paths mirror the repo, so the code runs unchanged from the bundle root
   data/fresh/                                       71 reviews scraped after the snapshot (extra check)
   data/artifacts/<5 final dirs>                     current best blend members (OOF + test probs)
   submissions/*.py                                  submission validator
+  data/artifacts/<3 quick-run dirs>                 quick-run members (from Drive, kaggle/quick)
+  data/clean/flags.csv, data/extra/new_reviews.parquet   label flags + new reviews (next run)
+  NEXT.json                                         8-member blend by family, its OOF, fallback CSV,
+                                                    measured flag leak (data/clean/leak.json)
+  submissions/out/kaggle_quick.csv                  current best submission (fallback)
 Usage: .venv/bin/python kaggle/make_bundle.py   ->  submissions/out/kaggle_bundle.zip
 """
 import json
@@ -24,6 +29,16 @@ ITEMS = ["model", "runlog.py", "repro.py", "pyproject.toml", "kaggle",
          "data/folds/folds_91f52ceff78f_s42.csv", "data/folds/folds_91f52ceff78f_s42.meta.json"]
 ITEMS += [f"data/artifacts/{d}" for d in BEST]
 ITEMS += [str(p.relative_to(ROOT)) for p in (ROOT / "submissions").glob("*.py")]
+QUICK = ["20261205T114446Z_q_char_tfidf_retry", "20261205T113602Z_merge_q_mmbert_s13",
+         "20261205T113600Z_merge_q_xlmrl_s13"]
+ITEMS += ["data/clean/flags.csv", "data/extra/new_reviews.parquet", "submissions/out/kaggle_quick.csv"]
+A = "data/artifacts/"
+NEXT = {"members": {"tfidf": [A + BEST[0]], "chartfidf": [A + QUICK[0]],
+                    "mmbert": [A + BEST[1], A + BEST[2], A + QUICK[1]],
+                    "xlmrl": [A + BEST[3], A + BEST[4], A + QUICK[2]]},
+        "oof_macro_f1": 0.8122, "fallback_csv": "submissions/out/kaggle_quick.csv",
+        "flag_leak": (json.loads((ROOT / "data/clean/leak.json").read_text())["leak"]
+                      if (ROOT / "data/clean/leak.json").exists() else None)}
 
 with tempfile.TemporaryDirectory() as tmp:
     dst = Path(tmp) / "bundle"
@@ -34,6 +49,9 @@ with tempfile.TemporaryDirectory() as tmp:
             shutil.copytree(src, out, ignore=shutil.ignore_patterns("__pycache__"))
         else:
             shutil.copy2(src, out)
+    for q in QUICK:   # quick-run artifacts live under data/artifacts/kaggle/quick/artifacts locally
+        shutil.copytree(ROOT / "data/artifacts/kaggle/quick/artifacts" / q, dst / "data/artifacts" / q)
+    (dst / "NEXT.json").write_text(json.dumps(NEXT, indent=2))
     (dst / "BEST_BLEND.json").write_text(json.dumps(
         {"members": [f"data/artifacts/{d}" for d in BEST], "oof_macro_f1": 0.8064,
          "public_lb": 0.85}, indent=2))

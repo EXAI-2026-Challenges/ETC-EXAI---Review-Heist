@@ -9,6 +9,7 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
@@ -69,6 +70,10 @@ def main() -> None:
     ap.add_argument("--name", default="baseline_tfidf_lr")
     ap.add_argument("--analyzer", choices=["char_wb", "char"], default="char_wb")
     ap.add_argument("--no-word", action="store_true", help="char n-grams only")
+    ap.add_argument("--drop-ids", default=None,
+                    help="csv with an id column: removed from every fold's TRAINING part only")
+    ap.add_argument("--extra-train", default=None,
+                    help="harvest-format rows added to every fold's TRAINING part only")
     ap.add_argument("--holdout", default=None,
                     help="frozen holdout parquet (model.holdout); scored by the full model")
     a = ap.parse_args()
@@ -84,15 +89,30 @@ def main() -> None:
         te = load_test(a.test)
         folds = get_folds(tr, harvest_sha, a.seed)
         run.add_data("folds", folds_path(harvest_sha, a.seed))
+        drop = ex = None
+        if a.drop_ids:
+            run.add_data("drop_ids", a.drop_ids)
+            drop = set(pd.read_csv(a.drop_ids, dtype=str)["id"])
+            print(f"dropping {len(drop & set(tr['id']))} flagged rows from training folds")
+        if a.extra_train:
+            run.add_data("extra_train", a.extra_train)
+            ex = load_harvest(a.extra_train)
+            if set(ex["id"]) & set(tr["id"]):
+                raise SystemExit("--extra-train ids overlap the harvest (validation leak)")
+            print(f"extra training rows: {len(ex)} {ex['label'].value_counts().to_dict()}")
 
         def fit_predict(xt, yt, xv):
             m = make_model(a.C, **mk).fit(xt, yt)
             return probs_in_class_order(m, xv)
 
-        oof, scores = run_cv(tr["id"], tr["text"], tr["label"], folds, fit_predict)
+        oof, scores = run_cv(tr["id"], tr["text"], tr["label"], folds, fit_predict,
+                             drop_ids=drop, extra=ex)
         out = ART_DIR / Path(run.path).stem
         save_oof(oof, out / "oof.parquet")
-        full = make_model(a.C, **mk).fit(tr["text"], tr["label"])
+        ft = tr[~tr["id"].isin(drop)] if drop else tr
+        if ex is not None:
+            ft = pd.concat([ft[["text", "label"]], ex[["text", "label"]]], ignore_index=True)
+        full = make_model(a.C, **mk).fit(ft["text"], ft["label"])
         save_test_probs(out, te["id"], probs_in_class_order(full, te["text"]))
         hold_scores = None
         if a.holdout:

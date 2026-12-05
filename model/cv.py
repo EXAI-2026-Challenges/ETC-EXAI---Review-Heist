@@ -68,10 +68,12 @@ def per_class_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> dict[str, floa
 
 def run_cv(
     ids: Sequence, texts: Sequence[str], labels: Sequence[str], folds: pd.DataFrame,
-    fit_predict: FitPredict,
+    fit_predict: FitPredict, drop_ids=None, extra: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """fit_predict(train_texts, train_y, val_texts) -> probs (n_val, 3) in CLASSES order.
-    Returns the OOF frame (id, fold, label, p_<class>) and a scores dict."""
+    Returns the OOF frame (id, fold, label, p_<class>) and a scores dict.
+    drop_ids: ids removed from the TRAINING part of every fold (never from validation).
+    extra: frame (text, label) appended to the TRAINING part of every fold only."""
     df = pd.DataFrame({"id": [str(i) for i in ids], "text": list(texts), "label": list(labels)})
     f = folds.assign(id=folds["id"].astype(str))[["id", "fold"]]
     df = df.merge(f, on="id", how="left", validate="one_to_one")
@@ -81,8 +83,12 @@ def run_cv(
     fold_scores = {}
     for k in sorted(df["fold"].unique()):
         tr, va = df["fold"] != k, df["fold"] == k
-        p = np.asarray(fit_predict(df.loc[tr, "text"].tolist(), df.loc[tr, "label"].to_numpy(),
-                                   df.loc[va, "text"].tolist()))
+        if drop_ids is not None:
+            tr = tr & ~df["id"].isin({str(i) for i in drop_ids})
+        xt, yt = df.loc[tr, "text"].tolist(), df.loc[tr, "label"].to_numpy()
+        if extra is not None:
+            xt, yt = xt + list(extra["text"]), np.concatenate([yt, extra["label"].to_numpy()])
+        p = np.asarray(fit_predict(xt, yt, df.loc[va, "text"].tolist()))
         if p.shape != (va.sum(), len(CLASSES)):
             want = (va.sum(), len(CLASSES))
             raise ValueError(f"fold {k}: expected probs shape {want}, got {p.shape}")

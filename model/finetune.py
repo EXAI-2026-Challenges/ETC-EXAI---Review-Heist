@@ -91,6 +91,9 @@ def main() -> None:
     ap.add_argument("--extra-train", default=None,
                     help="parquet/csv (id, text, sentiment) added to the TRAINING part of every "
                          "fold only, never validation (pseudo-labels); OOF stays on harvest rows")
+    ap.add_argument("--drop-ids", default=None,
+                    help="csv with an id column (likely-mislabelled rows): removed from every "
+                         "fold's TRAINING part only, never validation; OOF stays on all rows")
     ap.add_argument("--fold-seed", type=int, default=42, help="must match the baseline's folds")
     ap.add_argument("--folds", type=int, nargs="*", default=None,
                     help="subset of folds to train (quick architecture check); default all")
@@ -161,6 +164,13 @@ def main() -> None:
                 raise SystemExit("--extra-train ids overlap the harvest (validation leak)")
             ex_y = ex["label"].map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
             print(f"extra training rows per fold: {len(ex)} {ex['label'].value_counts().to_dict()}")
+        drop = set()
+        if a.drop_ids:
+            import pandas as pd
+
+            run.add_data("drop_ids", a.drop_ids)
+            drop = set(pd.read_csv(a.drop_ids, dtype=str)["id"])
+            print(f"dropping {len(drop & set(tr['id']))} flagged rows from training folds")
         folds = get_folds(tr, file_sha256(a.harvest), a.fold_seed)
         tr = tr.merge(folds[["id", "fold"]].astype({"id": str}), on="id", validate="one_to_one")
         y = tr["label"].map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
@@ -226,6 +236,7 @@ def main() -> None:
             for k in run_folds:
                 t0 = time.time()
                 trn, val = (tr["fold"] != k).to_numpy(), (tr["fold"] == k).to_numpy()
+                trn = trn & ~tr["id"].isin(drop).to_numpy()
                 trn_text, trn_y = list(tr.loc[trn, "text"]), y[trn]
                 if ex is not None:
                     trn_text, trn_y = trn_text + list(ex["text"]), np.concatenate([trn_y, ex_y])

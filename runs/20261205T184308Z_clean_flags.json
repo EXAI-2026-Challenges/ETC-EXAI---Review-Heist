@@ -1,0 +1,42 @@
+{
+  "name": "clean_flags",
+  "status": "ok",
+  "start": "2026-12-05T18:43:08+00:00",
+  "end": "2026-12-05T18:43:08+00:00",
+  "git": {
+    "commit": "3d55de4ce4d45f4aef172c5640bc8a7e4b333626",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "thr": 0.8,
+    "members": [
+      "data/artifacts/20261205T072125Z_full_tfidf",
+      "data/artifacts/kaggle/quick/artifacts/20261205T114446Z_q_char_tfidf_retry",
+      "data/artifacts/20261205T074249Z_merge_full_mmbert_s42",
+      "data/artifacts/20261205T080341Z_merge_full_mmbert_s7",
+      "data/artifacts/kaggle/quick/artifacts/20261205T113602Z_merge_q_mmbert_s13",
+      "data/artifacts/20261205T085028Z_merge_full_xlmrl_s42",
+      "data/artifacts/20261205T093739Z_merge_full_xlmrl_s7",
+      "data/artifacts/kaggle/quick/artifacts/20261205T113600Z_merge_q_xlmrl_s13"
+    ]
+  },
+  "data": {
+    "flags": {
+      "path": "data/clean/flags.csv",
+      "sha256": "b58579da713c5d39e2146a41adb92f3a6f7798f9d2f995fc7db9d0bd2c95654b"
+    }
+  },
+  "results": {
+    "n_flags": 126,
+    "transitions": {
+      "neutral -> positive": 49,
+      "neutral -> negative": 32,
+      "positive -> neutral": 15,
+      "negative -> positive": 13,
+      "negative -> neutral": 11,
+      "positive -> negative": 6
+    }
+  }
+}
