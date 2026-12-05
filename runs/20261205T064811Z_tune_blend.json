@@ -1,0 +1,69 @@
+{
+  "name": "tune_blend",
+  "status": "ok",
+  "start": "2026-12-05T06:48:11+00:00",
+  "end": "2026-12-05T06:48:13+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "artifacts": [
+      "data/artifacts/20261205T044929Z_merge_mmbert_5f",
+      "data/artifacts/20261205T060857Z_merge_mmbert_5f_s7",
+      "data/artifacts/20261205T055034Z_merge_xlmr_large_5f",
+      "data/artifacts/20261205T064758Z_merge_xlmr_large_5f_s7",
+      "data/artifacts/20261205T031801Z_baseline_tfidf_lr"
+    ],
+    "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "data": {},
+  "results": {
+    "artifacts": [
+      "data/artifacts/20261205T044929Z_merge_mmbert_5f",
+      "data/artifacts/20261205T060857Z_merge_mmbert_5f_s7",
+      "data/artifacts/20261205T055034Z_merge_xlmr_large_5f",
+      "data/artifacts/20261205T064758Z_merge_xlmr_large_5f_s7",
+      "data/artifacts/20261205T031801Z_baseline_tfidf_lr"
+    ],
+    "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bias": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bias_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "untuned": 0.8034292175134282,
+    "nested_tuned": 0.793841985540379,
+    "tuned_in_sample": 0.8045998320583537,
+    "holdout": {
+      "n": 579,
+      "macro_f1_untuned": 0.7988332553291669,
+      "macro_f1_with_bias": 0.7988332553291669,
+      "per_class_f1_with_bias": {
+        "negative": 0.8780487804878049,
+        "neutral": 0.5757575757575758,
+        "positive": 0.9426934097421203
+      }
+    },
+    "out": "data/artifacts/blend_20261205T064813Z"
+  }
+}

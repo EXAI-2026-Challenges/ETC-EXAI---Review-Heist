@@ -1,0 +1,3 @@
+xlmr_large_5f: OOF macro-F1 0.7980  per-class {'negative': 0.875139353400223, 'neutral': 0.5745257452574526, 'positive': 0.9443623830625307}
+xlmr_large_5f: HOLDOUT macro-F1 0.7803  per-class {'negative': 0.8553459119496856, 'neutral': 0.5467625899280576, 'positive': 0.9386590584878745}
+artifacts: data/artifacts/20261205T055034Z_merge_xlmr_large_5f

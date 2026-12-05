@@ -1,0 +1,61 @@
+{
+  "name": "camembertav2_f0",
+  "status": "failed",
+  "start": "2026-12-05T03:35:56+00:00",
+  "end": "2026-12-05T03:35:59+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "almanach/camembertav2-base",
+    "revision": "06970974a61a41233b4614d24de35e96b11e2f99",
+    "trust_remote_code": false,
+    "harvest": "data/harvest/dev.parquet",
+    "holdout": "data/harvest/holdout.parquet",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      0
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 6,
+    "lr": 3e-05,
+    "batch": 32,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "precision": "fp32",
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 123.0,
+    "truncated_share": 0.042766151046405826,
+    "model_sha": "06970974a61a41233b4614d24de35e96b11e2f99"
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/nisbenz/GitHub/review-heist/runlog.py\", line 84, in start_run\n    yield run\n  File \"/home/nisbenz/GitHub/review-heist/model/finetune.py\", line 206, in main\n    trainer.train()\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1591, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1675, in _inner_training_loop\n    self._run_epoch(\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1954, in _run_epoch\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 2127, in training_step\n    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/model/finetune.py\", line 153, in compute_loss\n    out = model(**inputs)\n          ^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 1035, in forward\n    outputs = self.deberta(\n              ^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 756, in forward\n    encoder_outputs = self.encoder(\n                      ^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 645, in forward\n    output_states, attn_weights = layer_module(\n                                  ^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/modeling_layers.py\", line 124, in forward_with_checkpointing\n    return forward(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 426, in forward\n    attention_output, att_matrix = self.attention(\n                                   ^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 359, in forward\n    self_output, att_matrix = self.self(\n                              ^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 240, in forward\n    rel_att = self.disentangled_attention_bias(\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py\", line 294, in disentangled_attention_bias\n    pos_key_layer = self.transpose_for_scores(self.key_proj(rel_embeddings), self.num_attention_heads).repeat(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 11.98 GiB of which 0 bytes is free. Of the allocated memory 3.31 GiB is allocated by PyTorch, and 22.18 MiB is reserved by PyTorch but unallocated.\n"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "xlmt_sent_f0",
+  "status": "failed",
+  "start": "2026-12-05T03:18:54+00:00",
+  "end": "2026-12-05T03:18:58+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "cardiffnlp/twitter-xlm-roberta-base-sentiment",
+    "revision": "f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8",
+    "trust_remote_code": false,
+    "harvest": "data/harvest/dev.parquet",
+    "holdout": "data/harvest/holdout.parquet",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      0
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 6,
+    "lr": 2e-05,
+    "batch": 32,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {},
+  "error": "Traceback (most recent call last):\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/convert_slow_tokenizer.py\", line 1977, in load_tiktoken_bpe\n    from tiktoken.load import load_tiktoken_bpe\nModuleNotFoundError: No module named 'tiktoken'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/nisbenz/GitHub/review-heist/runlog.py\", line 84, in start_run\n    yield run\n  File \"/home/nisbenz/GitHub/review-heist/model/finetune.py\", line 118, in main\n    tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py\", line 1020, in from_pretrained\n    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py\", line 1779, in from_pretrained\n    return cls._from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py\", line 1970, in _from_pretrained\n    init_kwargs = cls.convert_to_native_format(**init_kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_tokenizers.py\", line 227, in convert_to_native_format\n    local_kwargs = cls._convert_from_tiktoken(vocab_file, local_kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_tokenizers.py\", line 288, in _convert_from_tiktoken\n    base_vocab_size = len(TikTokenConverter.load_tiktoken_bpe(vocab_file))\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/convert_slow_tokenizer.py\", line 1979, in load_tiktoken_bpe\n    raise ValueError(\nValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.\n"
+}

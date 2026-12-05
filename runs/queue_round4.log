@@ -1,0 +1,28 @@
+07:51:13 start mmbert_5f_s7_k0
+07:54:45 end mmbert_5f_s7_k0 exit=0
+07:54:45 start mmbert_5f_s7_k1
+07:58:14 end mmbert_5f_s7_k1 exit=0
+07:58:14 start mmbert_5f_s7_k2
+08:01:47 end mmbert_5f_s7_k2 exit=0
+08:01:47 start mmbert_5f_s7_k3
+08:05:22 end mmbert_5f_s7_k3 exit=0
+08:05:22 start mmbert_5f_s7_k4
+08:08:55 end mmbert_5f_s7_k4 exit=0
+08:08:57 merged mmbert_5f_s7
+mmbert_5f_s7: OOF macro-F1 0.7777  per-class {'negative': 0.8681917211328976, 'neutral': 0.5315436241610738, 'positive': 0.9334662347371044}
+mmbert_5f_s7: HOLDOUT macro-F1 0.7877  per-class {'negative': 0.8700906344410876, 'neutral': 0.556390977443609, 'positive': 0.9365994236311239}
+artifacts: data/artifacts/20261205T060857Z_merge_mmbert_5f_s7
+08:08:57 start xlmr_large_5f_s7_k0
+08:16:41 end xlmr_large_5f_s7_k0 exit=0
+08:16:41 start xlmr_large_5f_s7_k1
+08:24:25 end xlmr_large_5f_s7_k1 exit=0
+08:24:25 start xlmr_large_5f_s7_k2
+08:32:16 end xlmr_large_5f_s7_k2 exit=0
+08:32:16 start xlmr_large_5f_s7_k3
+08:40:07 end xlmr_large_5f_s7_k3 exit=0
+08:40:07 start xlmr_large_5f_s7_k4
+08:47:56 end xlmr_large_5f_s7_k4 exit=0
+08:47:59 merged xlmr_large_5f_s7
+xlmr_large_5f_s7: OOF macro-F1 0.7951  per-class {'negative': 0.8688433868289983, 'neutral': 0.5755208333333334, 'positive': 0.941030106991789}
+xlmr_large_5f_s7: HOLDOUT macro-F1 0.7855  per-class {'negative': 0.8730650154798761, 'neutral': 0.5507246376811594, 'positive': 0.9325681492109039}
+artifacts: data/artifacts/20261205T064758Z_merge_xlmr_large_5f_s7

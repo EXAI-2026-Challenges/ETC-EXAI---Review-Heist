@@ -1,0 +1,7 @@
+09:21:57 done full_tfidf
+CV macro-F1 0.7281 ± 0.0190  per-class {'negative': 0.8223263740945889, 'neutral': 0.44935972060535506, 'positive': 0.9124849458048976}
+09:21:57 start full_mmbert_s42_k0
+09:26:09 end full_mmbert_s42_k0 exit=0
+09:26:09 start full_mmbert_s42_k1
+09:30:20 end full_mmbert_s42_k1 exit=0
+09:30:20 start full_mmbert_s42_k2

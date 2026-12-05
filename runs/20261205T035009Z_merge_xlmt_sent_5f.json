@@ -1,0 +1,49 @@
+{
+  "name": "merge_xlmt_sent_5f",
+  "status": "ok",
+  "start": "2026-12-05T03:50:09+00:00",
+  "end": "2026-12-05T03:50:09+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "dirs": [
+      "data/artifacts/20261205T033703Z_xlmt_sent_5f_k0",
+      "data/artifacts/20261205T033941Z_xlmt_sent_5f_k1",
+      "data/artifacts/20261205T034219Z_xlmt_sent_5f_k2",
+      "data/artifacts/20261205T034458Z_xlmt_sent_5f_k3",
+      "data/artifacts/20261205T034736Z_xlmt_sent_5f_k4"
+    ]
+  },
+  "data": {},
+  "results": {
+    "cv": {
+      "macro_f1": 0.7695428992680952,
+      "per_class_f1": {
+        "negative": 0.8602981778023192,
+        "neutral": 0.5171503957783641,
+        "positive": 0.9311801242236025
+      },
+      "fold_macro_f1": {
+        "0": 0.7860874540613102,
+        "1": 0.7828206551437779,
+        "2": 0.7678719130332033,
+        "3": 0.7534304276433211,
+        "4": 0.7583168131962957
+      }
+    },
+    "holdout": {
+      "macro_f1": 0.7398369166841658,
+      "per_class_f1": {
+        "negative": 0.8297213622291022,
+        "neutral": 0.46715328467153283,
+        "positive": 0.9226361031518625
+      },
+      "n": 579
+    },
+    "artifacts": "data/artifacts/20261205T035009Z_merge_xlmt_sent_5f"
+  }
+}

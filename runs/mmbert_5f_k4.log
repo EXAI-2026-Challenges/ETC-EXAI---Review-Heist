@@ -1,0 +1,60 @@
+(null): Success
+(null): Success
+model jhu-clsp/mmBERT-base@c595503543  gpu=AMD Radeon Graphics  max_len=128 (p95 tokens 106, 3.1% truncated)
+Loading weights:   0%|          | 0/136 [00:00<?, ?it/s]Loading weights: 100%|██████████| 136/136 [00:00<00:00, 47373.59it/s]
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: jhu-clsp/mmBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.weight    | UNEXPECTED | 
+decoder.bias      | UNEXPECTED | 
+classifier.weight | MISSING    | 
+classifier.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2218.43it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2936.67it/s]
+{'loss': '1.353', 'grad_norm': '14', 'learning_rate': '2.449e-05', 'epoch': '0.494'}
+{'eval_loss': '0.7632', 'eval_macro_f1': '0.6866', 'eval_runtime': '2.487', 'eval_samples_per_second': '265.4', 'eval_steps_per_second': '4.423', 'epoch': '0.494'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.85it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.85it/s]
+{'loss': '0.6623', 'grad_norm': '9.92', 'learning_rate': '2.786e-05', 'epoch': '0.988'}
+{'eval_loss': '0.6467', 'eval_macro_f1': '0.7211', 'eval_runtime': '2.508', 'eval_samples_per_second': '263.2', 'eval_steps_per_second': '4.386', 'epoch': '0.988'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.97it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.96it/s]
+{'loss': '0.4863', 'grad_norm': '4.978', 'learning_rate': '2.512e-05', 'epoch': '1.482'}
+{'eval_loss': '0.6615', 'eval_macro_f1': '0.7223', 'eval_runtime': '2.708', 'eval_samples_per_second': '243.7', 'eval_steps_per_second': '4.061', 'epoch': '1.482'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.17it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.17it/s]
+{'loss': '0.5162', 'grad_norm': '23.3', 'learning_rate': '2.238e-05', 'epoch': '1.976'}
+{'eval_loss': '0.637', 'eval_macro_f1': '0.7279', 'eval_runtime': '2.512', 'eval_samples_per_second': '262.7', 'eval_steps_per_second': '4.379', 'epoch': '1.976'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.96it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.95it/s]
+{'loss': '0.3646', 'grad_norm': '5.487', 'learning_rate': '1.964e-05', 'epoch': '2.47'}
+{'eval_loss': '0.6723', 'eval_macro_f1': '0.739', 'eval_runtime': '2.512', 'eval_samples_per_second': '262.8', 'eval_steps_per_second': '4.379', 'epoch': '2.47'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.02it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.02it/s]
+{'loss': '0.3285', 'grad_norm': '6.582', 'learning_rate': '1.69e-05', 'epoch': '2.964'}
+{'eval_loss': '0.68', 'eval_macro_f1': '0.7418', 'eval_runtime': '2.511', 'eval_samples_per_second': '262.8', 'eval_steps_per_second': '4.38', 'epoch': '2.964'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.79it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.79it/s]
+{'loss': '0.2671', 'grad_norm': '3.214', 'learning_rate': '1.416e-05', 'epoch': '3.458'}
+{'eval_loss': '0.7077', 'eval_macro_f1': '0.7276', 'eval_runtime': '2.521', 'eval_samples_per_second': '261.8', 'eval_steps_per_second': '4.363', 'epoch': '3.458'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.84it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.84it/s]
+{'loss': '0.2555', 'grad_norm': '3.612', 'learning_rate': '1.143e-05', 'epoch': '3.952'}
+{'eval_loss': '0.7192', 'eval_macro_f1': '0.7124', 'eval_runtime': '2.517', 'eval_samples_per_second': '262.3', 'eval_steps_per_second': '4.371', 'epoch': '3.952'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.87it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.87it/s]
+{'loss': '0.2416', 'grad_norm': '8.744', 'learning_rate': '8.686e-06', 'epoch': '4.446'}
+{'eval_loss': '0.6681', 'eval_macro_f1': '0.7683', 'eval_runtime': '2.528', 'eval_samples_per_second': '261.1', 'eval_steps_per_second': '4.352', 'epoch': '4.446'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.41it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.41it/s]
+{'loss': '0.2312', 'grad_norm': '7.616', 'learning_rate': '5.947e-06', 'epoch': '4.94'}
+{'eval_loss': '0.6757', 'eval_macro_f1': '0.7586', 'eval_runtime': '2.512', 'eval_samples_per_second': '262.7', 'eval_steps_per_second': '4.379', 'epoch': '4.94'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.49it/s]
+{'loss': '0.221', 'grad_norm': '0.6285', 'learning_rate': '3.207e-06', 'epoch': '5.434'}
+{'eval_loss': '0.661', 'eval_macro_f1': '0.7623', 'eval_runtime': '2.527', 'eval_samples_per_second': '261.2', 'eval_steps_per_second': '4.353', 'epoch': '5.434'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]
+{'loss': '0.2342', 'grad_norm': '0.3021', 'learning_rate': '4.677e-07', 'epoch': '5.928'}
+{'eval_loss': '0.6603', 'eval_macro_f1': '0.7658', 'eval_runtime': '2.506', 'eval_samples_per_second': '263.4', 'eval_steps_per_second': '4.39', 'epoch': '5.928'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.80it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.80it/s]
+{'eval_loss': '0.6606', 'eval_macro_f1': '0.7658', 'eval_runtime': '2.561', 'eval_samples_per_second': '257.7', 'eval_steps_per_second': '4.295', 'epoch': '6'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]
+{'train_runtime': '191.1', 'train_samples_per_second': '82.79', 'train_steps_per_second': '2.606', 'train_loss': '0.4275', 'epoch': '6'}
+seed 42 fold 4: macro-F1 0.7683  best step 369  (201s)
+OOF macro-F1 (folds [4]) 0.7683  per-class {'negative': 0.8603351955307262, 'neutral': 0.5205479452054794, 'positive': 0.9240196078431373}
+HOLDOUT macro-F1 0.7694  per-class {'negative': 0.8641975308641975, 'neutral': 0.5151515151515151, 'positive': 0.9287749287749287}
+artifacts: data/artifacts/20261205T044603Z_mmbert_5f_k4

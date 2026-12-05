@@ -1,0 +1,42 @@
+06:31:46 start mmbert_5f_k0
+06:35:18 end mmbert_5f_k0 exit=0
+06:35:18 start mmbert_5f_k1
+06:38:49 end mmbert_5f_k1 exit=0
+06:38:49 start mmbert_5f_k2
+06:42:22 end mmbert_5f_k2 exit=0
+06:42:22 start mmbert_5f_k3
+06:45:55 end mmbert_5f_k3 exit=0
+06:45:55 start mmbert_5f_k4
+06:49:27 end mmbert_5f_k4 exit=0
+06:49:29 merged mmbert_5f
+mmbert_5f: OOF macro-F1 0.7740  per-class {'negative': 0.8625954198473282, 'neutral': 0.5274725274725275, 'positive': 0.9320436507936508}
+mmbert_5f: HOLDOUT macro-F1 0.7786  per-class {'negative': 0.8648648648648649, 'neutral': 0.5384615384615384, 'positive': 0.9323741007194245}
+artifacts: data/artifacts/20261205T044929Z_merge_mmbert_5f
+06:49:29 start camembertav2_5f_k0
+06:53:57 end camembertav2_5f_k0 exit=0
+06:53:57 start camembertav2_5f_k1
+06:58:21 end camembertav2_5f_k1 exit=0
+06:58:21 start camembertav2_5f_k2
+07:02:48 end camembertav2_5f_k2 exit=0
+07:02:48 start camembertav2_5f_k3
+07:07:14 end camembertav2_5f_k3 exit=0
+07:07:14 start camembertav2_5f_k4
+07:11:41 end camembertav2_5f_k4 exit=0
+07:11:43 merged camembertav2_5f
+camembertav2_5f: OOF macro-F1 0.7711  per-class {'negative': 0.8509249183895539, 'neutral': 0.5369127516778524, 'positive': 0.9254549987534281}
+camembertav2_5f: HOLDOUT macro-F1 0.7457  per-class {'negative': 0.8363636363636363, 'neutral': 0.46511627906976744, 'positive': 0.9356223175965666}
+artifacts: data/artifacts/20261205T051143Z_merge_camembertav2_5f
+07:11:43 start xlmr_large_5f_k0
+07:19:30 end xlmr_large_5f_k0 exit=0
+07:19:31 start xlmr_large_5f_k1
+07:27:16 end xlmr_large_5f_k1 exit=0
+07:27:16 start xlmr_large_5f_k2
+07:35:00 end xlmr_large_5f_k2 exit=0
+07:35:00 start xlmr_large_5f_k3
+07:42:42 end xlmr_large_5f_k3 exit=0
+07:42:42 start xlmr_large_5f_k4
+07:50:32 end xlmr_large_5f_k4 exit=0
+07:50:34 merged xlmr_large_5f
+xlmr_large_5f: OOF macro-F1 0.7980  per-class {'negative': 0.875139353400223, 'neutral': 0.5745257452574526, 'positive': 0.9443623830625307}
+xlmr_large_5f: HOLDOUT macro-F1 0.7803  per-class {'negative': 0.8553459119496856, 'neutral': 0.5467625899280576, 'positive': 0.9386590584878745}
+artifacts: data/artifacts/20261205T055034Z_merge_xlmr_large_5f

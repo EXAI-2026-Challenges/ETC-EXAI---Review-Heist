@@ -16,8 +16,8 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from model.artifacts import ART_DIR, PCOLS, load_artifact
-from model.cv import macro_f1
+from model.artifacts import ART_DIR, PCOLS, load_artifact, load_holdout
+from model.cv import macro_f1, per_class_f1
 from model.data import CLASSES
 from runlog import start_run
 
@@ -99,6 +99,19 @@ def main() -> None:
         test.to_parquet(out / "test_probs.parquet", index=False)
         spec = {"artifacts": a.artifacts, "weights": weights, "bias": bias,
                 "bias_order": CLASSES, **nested, "tuned_in_sample": tuned_in_sample}
+        holds = [load_holdout(d) for d in a.artifacts]
+        if all(h is not None for h in holds):
+            hold = blend([h.sort_values("id").reset_index(drop=True) for h in holds], weights)
+            hold.to_parquet(out / "holdout_probs.parquet", index=False)
+            hp, hy = hold[PCOLS].to_numpy(), hold["label"].to_numpy()
+            spec["holdout"] = {  # bias was fit on OOF only; holdout is scored, never tuned on
+                "n": len(hold),
+                "macro_f1_untuned": macro_f1(hy, apply_bias(hp, [0, 0, 0])),
+                "macro_f1_with_bias": macro_f1(hy, apply_bias(hp, bias)),
+                "per_class_f1_with_bias": per_class_f1(hy, apply_bias(hp, bias)),
+            }
+        elif any(h is not None for h in holds):
+            print("holdout skipped: not every artifact has holdout_probs.parquet")
         (out / "tune.json").write_text(json.dumps(spec, indent=2))
         run.log(**spec, out=str(out))
         print(json.dumps(spec, indent=2))

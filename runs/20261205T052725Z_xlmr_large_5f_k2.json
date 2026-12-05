@@ -1,0 +1,91 @@
+{
+  "name": "xlmr_large_5f_k2",
+  "status": "ok",
+  "start": "2026-12-05T05:27:25+00:00",
+  "end": "2026-12-05T05:34:59+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "FacebookAI/xlm-roberta-large",
+    "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "trust_remote_code": false,
+    "harvest": "data/harvest/dev.parquet",
+    "holdout": "data/harvest/holdout.parquet",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      2
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 6,
+    "lr": 1e-05,
+    "batch": 16,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "precision": "fp16",
+    "lora_r": 0,
+    "lora_alpha": 32,
+    "grad_ckpt": false,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 109.39999999999964,
+    "truncated_share": 0.034576888080072796,
+    "model_sha": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "vram_after_s42_f2_mb": 64,
+    "cv": {
+      "macro_f1": 0.798908535341588,
+      "per_class_f1": {
+        "negative": 0.8685714285714285,
+        "neutral": 0.5911949685534591,
+        "positive": 0.9369592088998764
+      },
+      "folds": [
+        2
+      ],
+      "fold_macro_f1": {
+        "s42_f2": 0.798908535341588
+      }
+    },
+    "timings_s": {
+      "s42_f2": 451.8
+    },
+    "holdout": {
+      "macro_f1": 0.7618550024916954,
+      "per_class_f1": {
+        "negative": 0.8184818481848185,
+        "neutral": 0.5316455696202531,
+        "positive": 0.9354375896700143
+      },
+      "n": 579
+    },
+    "artifacts": "data/artifacts/20261205T052725Z_xlmr_large_5f_k2"
+  }
+}

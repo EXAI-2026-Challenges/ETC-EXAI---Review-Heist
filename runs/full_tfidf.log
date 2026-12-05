@@ -1,0 +1,2 @@
+CV macro-F1 0.7281 ± 0.0190  per-class {'negative': 0.8223263740945889, 'neutral': 0.44935972060535506, 'positive': 0.9124849458048976}
+artifacts: data/artifacts/20261205T072125Z_full_tfidf

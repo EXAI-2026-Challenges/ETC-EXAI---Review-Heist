@@ -1,0 +1,3 @@
+mmbert_5f_s7: OOF macro-F1 0.7777  per-class {'negative': 0.8681917211328976, 'neutral': 0.5315436241610738, 'positive': 0.9334662347371044}
+mmbert_5f_s7: HOLDOUT macro-F1 0.7877  per-class {'negative': 0.8700906344410876, 'neutral': 0.556390977443609, 'positive': 0.9365994236311239}
+artifacts: data/artifacts/20261205T060857Z_merge_mmbert_5f_s7

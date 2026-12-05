@@ -1,0 +1,36 @@
+05:36:55 start xlmt_sent_5f_k0
+05:39:33 end xlmt_sent_5f_k0 exit=0
+05:39:33 start xlmt_sent_5f_k1
+05:42:11 end xlmt_sent_5f_k1 exit=0
+05:42:12 start xlmt_sent_5f_k2
+05:44:50 end xlmt_sent_5f_k2 exit=0
+05:44:50 start xlmt_sent_5f_k3
+05:47:28 end xlmt_sent_5f_k3 exit=0
+05:47:28 start xlmt_sent_5f_k4
+05:50:07 end xlmt_sent_5f_k4 exit=0
+05:50:09 merged xlmt_sent_5f
+xlmt_sent_5f: OOF macro-F1 0.7695  per-class {'negative': 0.8602981778023192, 'neutral': 0.5171503957783641, 'positive': 0.9311801242236025}
+xlmt_sent_5f: HOLDOUT macro-F1 0.7398  per-class {'negative': 0.8297213622291022, 'neutral': 0.46715328467153283, 'positive': 0.9226361031518625}
+artifacts: data/artifacts/20261205T035009Z_merge_xlmt_sent_5f
+05:50:09 start camembertav2_f0
+05:54:37 end camembertav2_f0 exit=0
+05:54:37 start mmbert_f0
+05:58:11 end mmbert_f0 exit=0
+05:58:11 start xlmr_large_f0
+06:06:19 end xlmr_large_f0 exit=0
+06:06:20 start qwen25_15b_lora_f0
+06:19:47 end qwen25_15b_lora_f0 exit=0
+06:19:48 start dziribert_5f_k0
+06:22:06 end dziribert_5f_k0 exit=0
+06:22:06 start dziribert_5f_k1
+06:24:22 end dziribert_5f_k1 exit=0
+06:24:22 start dziribert_5f_k2
+06:26:39 end dziribert_5f_k2 exit=0
+06:26:39 start dziribert_5f_k3
+06:28:55 end dziribert_5f_k3 exit=0
+06:28:55 start dziribert_5f_k4
+06:31:12 end dziribert_5f_k4 exit=0
+06:31:14 merged dziribert_5f
+dziribert_5f: OOF macro-F1 0.7290  per-class {'negative': 0.8316076294277929, 'neutral': 0.43741765480895917, 'positive': 0.918}
+dziribert_5f: HOLDOUT macro-F1 0.7416  per-class {'negative': 0.8322981366459627, 'neutral': 0.4732824427480916, 'positive': 0.9191489361702128}
+artifacts: data/artifacts/20261205T043114Z_merge_dziribert_5f

@@ -1,0 +1,3 @@
+dziribert_5f: OOF macro-F1 0.7290  per-class {'negative': 0.8316076294277929, 'neutral': 0.43741765480895917, 'positive': 0.918}
+dziribert_5f: HOLDOUT macro-F1 0.7416  per-class {'negative': 0.8322981366459627, 'neutral': 0.4732824427480916, 'positive': 0.9191489361702128}
+artifacts: data/artifacts/20261205T043114Z_merge_dziribert_5f

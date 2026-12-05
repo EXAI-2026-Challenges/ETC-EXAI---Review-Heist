@@ -1,0 +1,87 @@
+{
+  "name": "baseline_tfidf_lr",
+  "status": "ok",
+  "start": "2026-12-05T03:18:01+00:00",
+  "end": "2026-12-05T03:18:25+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "seed": 42,
+    "C": 4.0,
+    "char_range": [
+      2,
+      5
+    ],
+    "model": "tfidf_char+word_lr"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "folds": {
+      "path": "data/folds/folds_6a0a9005a8fd_s42.csv",
+      "sha256": "4173b68839a2a1e91e4ccbc51a97662c962f6396f6c0d04f2faaa3e398282498"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {
+    "cv": {
+      "macro_f1": 0.7224524212471634,
+      "per_class_f1": {
+        "negative": 0.8204857444561774,
+        "neutral": 0.4367816091954023,
+        "positive": 0.9100899100899101
+      },
+      "fold_macro_f1": {
+        "0": 0.7420911313983093,
+        "1": 0.7234483507501587,
+        "2": 0.7491512508381503,
+        "3": 0.6854570239788979,
+        "4": 0.7107265513988091
+      },
+      "fold_macro_f1_std": 0.022826600971914864
+    },
+    "holdout": {
+      "macro_f1": 0.7148385132001321,
+      "per_class_f1": {
+        "negative": 0.7941176470588235,
+        "neutral": 0.45112781954887216,
+        "positive": 0.8992700729927007
+      },
+      "n": 579
+    },
+    "artifacts": "data/artifacts/20261205T031801Z_baseline_tfidf_lr",
+    "n_train": 3297,
+    "label_counts": {
+      "positive": 2015,
+      "negative": 916,
+      "neutral": 366
+    },
+    "script_mix": {
+      "train": {
+        "arabic_script": 0.13527449196239005,
+        "latin": 0.886563542614498,
+        "both": 0.02183803457688808,
+        "arabizi_digits": 0.0870488322717622
+      },
+      "test": {
+        "arabic_script": 0.14593077642656688,
+        "latin": 0.8802619270346118,
+        "both": 0.026192703461178673,
+        "arabizi_digits": 0.07670720299345182
+      }
+    }
+  }
+}

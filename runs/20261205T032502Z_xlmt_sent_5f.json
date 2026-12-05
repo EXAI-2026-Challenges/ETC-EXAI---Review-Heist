@@ -1,0 +1,58 @@
+{
+  "name": "xlmt_sent_5f",
+  "status": "failed",
+  "start": "2026-12-05T03:25:02+00:00",
+  "end": "2026-12-05T03:27:32+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "cardiffnlp/twitter-xlm-roberta-base-sentiment",
+    "revision": "f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8",
+    "trust_remote_code": false,
+    "harvest": "data/harvest/dev.parquet",
+    "holdout": "data/harvest/holdout.parquet",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": null,
+    "seeds": [
+      42
+    ],
+    "epochs": 6,
+    "lr": 2e-05,
+    "batch": 32,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 109.39999999999964,
+    "truncated_share": 0.034576888080072796,
+    "model_sha": "f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8"
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/nisbenz/GitHub/review-heist/runlog.py\", line 84, in start_run\n    yield run\n  File \"/home/nisbenz/GitHub/review-heist/model/finetune.py\", line 201, in main\n    trainer.train()\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1591, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1675, in _inner_training_loop\n    self._run_epoch(\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 1954, in _run_epoch\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/transformers/trainer.py\", line 2163, in training_step\n    self.accelerator.backward(loss, **kwargs)\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/accelerate/accelerator.py\", line 2763, in backward\n    self.scaler.scale(loss).backward(**kwargs)\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/_tensor.py\", line 623, in backward\n    torch.autograd.backward(\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/autograd/__init__.py\", line 395, in backward\n    _engine_run_backward(\n  File \"/home/nisbenz/GitHub/review-heist/.venv/lib/python3.11/site-packages/torch/autograd/graph.py\", line 1072, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 734.00 MiB. GPU 0 has a total capacity of 11.98 GiB of which 328.00 MiB is free. Of the allocated memory 3.50 GiB is allocated by PyTorch, and 397.54 MiB is reserved by PyTorch but unallocated.\n"
+}

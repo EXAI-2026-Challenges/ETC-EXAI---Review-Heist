@@ -13,8 +13,17 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
 
-from model.artifacts import ART_DIR, folds_path, save_test_probs
-from model.cv import assign_folds, check_no_leak, load_folds, run_cv, save_folds, save_oof
+from model.artifacts import ART_DIR, folds_path, save_holdout_probs, save_test_probs
+from model.cv import (
+    assign_folds,
+    check_no_leak,
+    load_folds,
+    macro_f1,
+    per_class_f1,
+    run_cv,
+    save_folds,
+    save_oof,
+)
 from model.data import CLASSES, load_harvest, load_test, script_mix
 from runlog import file_sha256, start_run
 
@@ -54,6 +63,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--C", type=float, default=4.0)
     ap.add_argument("--name", default="baseline_tfidf_lr")
+    ap.add_argument("--holdout", default=None,
+                    help="frozen holdout parquet (model.holdout); scored by the full model")
     a = ap.parse_args()
 
     harvest_sha = file_sha256(a.harvest)
@@ -75,7 +86,18 @@ def main() -> None:
         save_oof(oof, out / "oof.parquet")
         full = make_model(a.C, seed=a.seed).fit(tr["text"], tr["label"])
         save_test_probs(out, te["id"], probs_in_class_order(full, te["text"]))
-        run.log(cv=scores, artifacts=str(out), n_train=len(tr),
+        hold_scores = None
+        if a.holdout:
+            run.add_data("holdout", a.holdout)
+            ho = load_harvest(a.holdout)
+            ph = probs_in_class_order(full, ho["text"])
+            save_holdout_probs(out, ho["id"], ho["label"], ph)
+            pred_h = np.array(CLASSES)[ph.argmax(1)]
+            hold_scores = {"macro_f1": macro_f1(ho["label"], pred_h),
+                           "per_class_f1": per_class_f1(ho["label"], pred_h), "n": len(ho)}
+            print(f"HOLDOUT macro-F1 {hold_scores['macro_f1']:.4f}  "
+                  f"per-class {hold_scores['per_class_f1']}")
+        run.log(cv=scores, holdout=hold_scores, artifacts=str(out), n_train=len(tr),
                 label_counts=tr["label"].value_counts().to_dict(),
                 script_mix={"train": script_mix(tr["text"]), "test": script_mix(te["text"])})
         print(f"CV macro-F1 {scores['macro_f1']:.4f} ± {scores['fold_macro_f1_std']:.4f}  "

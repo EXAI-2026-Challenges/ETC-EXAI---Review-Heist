@@ -1,0 +1,74 @@
+{
+  "name": "baseline_tfidf_lr",
+  "status": "ok",
+  "start": "2026-12-05T03:09:17+00:00",
+  "end": "2026-12-05T03:09:48+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "seed": 42,
+    "C": 4.0,
+    "char_range": [
+      2,
+      5
+    ],
+    "model": "tfidf_char+word_lr"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/harvest.parquet",
+      "sha256": "d25eca438c10f53704c4b3b1acc31284a04fb1d7dffa6084e651671f620bbdb4"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "folds": {
+      "path": "data/folds/folds_d25eca438c10_s42.csv",
+      "sha256": "4a77eb8bf8ed91dd351c53001058eaf77bf991030442a0ff97a830a2b589db82"
+    }
+  },
+  "results": {
+    "cv": {
+      "macro_f1": 0.7268154488261551,
+      "per_class_f1": {
+        "negative": 0.8164383561643835,
+        "neutral": 0.45223700120918986,
+        "positive": 0.9117709891048921
+      },
+      "fold_macro_f1": {
+        "0": 0.7267640364380749,
+        "1": 0.7286987463664537,
+        "2": 0.7495720990268097,
+        "3": 0.6919747970806173,
+        "4": 0.7368724211143433
+      },
+      "fold_macro_f1_std": 0.019164658466191482
+    },
+    "artifacts": "data/artifacts/20261205T030917Z_baseline_tfidf_lr",
+    "n_train": 3849,
+    "label_counts": {
+      "positive": 2363,
+      "negative": 1064,
+      "neutral": 422
+    },
+    "script_mix": {
+      "train": {
+        "arabic_script": 0.13510002598077422,
+        "latin": 0.8859444011431541,
+        "both": 0.021044427123928292,
+        "arabizi_digits": 0.08781501688750325
+      },
+      "test": {
+        "arabic_script": 0.14593077642656688,
+        "latin": 0.8802619270346118,
+        "both": 0.026192703461178673,
+        "arabizi_digits": 0.07670720299345182
+      }
+    }
+  }
+}

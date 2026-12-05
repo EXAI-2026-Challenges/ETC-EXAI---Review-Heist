@@ -1,0 +1,91 @@
+{
+  "name": "camembertav2_f0",
+  "status": "ok",
+  "start": "2026-12-05T03:50:17+00:00",
+  "end": "2026-12-05T03:54:36+00:00",
+  "git": {
+    "commit": "7af9b18385b54d4eb7ef52ea119b3b643ceb8a98",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "almanach/camembertav2-base",
+    "revision": "06970974a61a41233b4614d24de35e96b11e2f99",
+    "trust_remote_code": false,
+    "harvest": "data/harvest/dev.parquet",
+    "holdout": "data/harvest/holdout.parquet",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      0
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 6,
+    "lr": 3e-05,
+    "batch": 32,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "precision": "fp32",
+    "lora_r": 0,
+    "lora_alpha": 32,
+    "grad_ckpt": false,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest/dev.parquet",
+      "sha256": "6a0a9005a8fd3caacc6438fde2183ffe0ddb7d5d7ddb2fb04fabe2aaa048aca0"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    },
+    "holdout": {
+      "path": "data/harvest/holdout.parquet",
+      "sha256": "80c8246fda1bcee8b1cfaedc47c0cac201dc7e5a53b6848bfa0686f2bd16b57a"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 123.0,
+    "truncated_share": 0.042766151046405826,
+    "model_sha": "06970974a61a41233b4614d24de35e96b11e2f99",
+    "vram_after_s42_f0_mb": 64,
+    "cv": {
+      "macro_f1": 0.7737161517216341,
+      "per_class_f1": {
+        "negative": 0.8736263736263736,
+        "neutral": 0.524822695035461,
+        "positive": 0.9226993865030675
+      },
+      "folds": [
+        0
+      ],
+      "fold_macro_f1": {
+        "s42_f0": 0.7737161517216341
+      }
+    },
+    "timings_s": {
+      "s42_f0": 257.9
+    },
+    "holdout": {
+      "macro_f1": 0.7601925438824398,
+      "per_class_f1": {
+        "negative": 0.8509316770186336,
+        "neutral": 0.49612403100775193,
+        "positive": 0.9335219236209336
+      },
+      "n": 579
+    },
+    "artifacts": "data/artifacts/20261205T035017Z_camembertav2_f0"
+  }
+}
