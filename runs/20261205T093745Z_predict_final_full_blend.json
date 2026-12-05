@@ -1,0 +1,37 @@
+{
+  "name": "predict_final_full_blend",
+  "status": "ok",
+  "start": "2026-12-05T09:37:45+00:00",
+  "end": "2026-12-05T09:37:45+00:00",
+  "git": {
+    "commit": "081a9ba3413732d68c5f587bae8235db81836be4",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "artifact_dir": "data/artifacts/blend_20261205T093742Z",
+    "bias": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "data": {
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    }
+  },
+  "results": {
+    "submission": "submissions/out/final_full_blend.csv",
+    "submission_sha256": "55a879aa608f4a63901efde4c81bcd49f6437557b149b1b163c923ff81226098",
+    "valid": true,
+    "errors": [],
+    "pred_counts": {
+      "positive": 635,
+      "negative": 306,
+      "neutral": 128
+    }
+  }
+}

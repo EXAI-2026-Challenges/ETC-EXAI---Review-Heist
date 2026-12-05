@@ -122,7 +122,15 @@ def main() -> None:
         TrainingArguments,
     )
 
-    if a.revision == "auto":
+    if a.revision == "auto" and Path(a.model).is_dir():
+        # local checkpoint (e.g. task-adaptive pretraining): pin it by a hash of its weights
+        import hashlib
+
+        h = hashlib.sha256()
+        for f in sorted(Path(a.model).glob("*.safetensors")) + sorted(Path(a.model).glob("*.bin")):
+            h.update(f.read_bytes())
+        a.revision = "local-" + h.hexdigest()[:16]
+    elif a.revision == "auto":
         from huggingface_hub import HfApi
 
         a.revision = HfApi().model_info(a.model).sha

@@ -1,0 +1,78 @@
+{
+  "name": "full_xlmrl_s7_k3",
+  "status": "ok",
+  "start": "2026-12-05T09:18:54+00:00",
+  "end": "2026-12-05T09:28:13+00:00",
+  "git": {
+    "commit": "081a9ba3413732d68c5f587bae8235db81836be4",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "FacebookAI/xlm-roberta-large",
+    "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "trust_remote_code": false,
+    "harvest": "data/harvest_full/harvest.parquet",
+    "holdout": "",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      3
+    ],
+    "seeds": [
+      7
+    ],
+    "epochs": 6,
+    "lr": 1e-05,
+    "batch": 16,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "precision": "fp16",
+    "lora_r": 0,
+    "lora_alpha": 32,
+    "grad_ckpt": false,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest_full/harvest.parquet",
+      "sha256": "91f52ceff78f1820692f3abc0f8072dcc8ac83dd5024094d04b76e8e7e831823"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 111.0,
+    "truncated_share": 0.0356619443087445,
+    "model_sha": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "vram_after_s7_f3_mb": 64,
+    "cv": {
+      "macro_f1": 0.8156786494422866,
+      "per_class_f1": {
+        "negative": 0.881578947368421,
+        "neutral": 0.6195652173913043,
+        "positive": 0.9458917835671342
+      },
+      "folds": [
+        3
+      ],
+      "fold_macro_f1": {
+        "s7_f3": 0.8156786494422866
+      }
+    },
+    "timings_s": {
+      "s7_f3": 555.7
+    },
+    "artifacts": "data/artifacts/20261205T091854Z_full_xlmrl_s7_k3"
+  }
+}

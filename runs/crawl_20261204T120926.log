@@ -1,0 +1,4 @@
+2026-12-04 12:09:27,524 INFO HTTP Request: GET https://heist.etclub.online/api/session/me "HTTP/1.1 403 Forbidden"
+2026-12-04 12:09:31,656 INFO HTTP Request: POST https://heist.etclub.online/api/session/login "HTTP/1.1 403 Forbidden"
+2026-12-04 12:09:31,688 INFO stopped: http_403: HTTP 403: {"detail":"Forbidden"}
+stop=http_403: HTTP 403: {"detail":"Forbidden"} reviews=26 archive_size=4449 coverage=0.6%

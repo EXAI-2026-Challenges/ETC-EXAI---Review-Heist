@@ -1,0 +1,40 @@
+{
+  "name": "merge_full_mmbert_s42",
+  "status": "ok",
+  "start": "2026-12-05T07:42:49+00:00",
+  "end": "2026-12-05T07:42:49+00:00",
+  "git": {
+    "commit": "081a9ba3413732d68c5f587bae8235db81836be4",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "dirs": [
+      "data/artifacts/20261205T072206Z_full_mmbert_s42_k0",
+      "data/artifacts/20261205T072617Z_full_mmbert_s42_k1",
+      "data/artifacts/20261205T073028Z_full_mmbert_s42_k2",
+      "data/artifacts/20261205T073436Z_full_mmbert_s42_k3",
+      "data/artifacts/20261205T073847Z_full_mmbert_s42_k4"
+    ]
+  },
+  "data": {},
+  "results": {
+    "cv": {
+      "macro_f1": 0.785383170174451,
+      "per_class_f1": {
+        "negative": 0.8717047451669596,
+        "neutral": 0.5504994450610433,
+        "positive": 0.9339453202953503
+      },
+      "fold_macro_f1": {
+        "0": 0.7800651877496488,
+        "1": 0.8052135989691743,
+        "2": 0.7641626736141199,
+        "3": 0.788134527738488,
+        "4": 0.7898770491606131
+      }
+    },
+    "artifacts": "data/artifacts/20261205T074249Z_merge_full_mmbert_s42"
+  }
+}

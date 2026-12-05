@@ -1,0 +1,36 @@
+data/artifacts/20261205T072125Z_full_tfidf: OOF macro-F1 0.7281
+data/artifacts/20261205T074249Z_merge_full_mmbert_s42: OOF macro-F1 0.7854
+data/artifacts/20261205T080341Z_merge_full_mmbert_s7: OOF macro-F1 0.7808
+data/artifacts/20261205T085028Z_merge_full_xlmrl_s42: OOF macro-F1 0.7962
+data/artifacts/20261205T093739Z_merge_full_xlmrl_s7: OOF macro-F1 0.8000
+bias tuning does not help out-of-fold -> using zero bias
+{
+  "artifacts": [
+    "data/artifacts/20261205T072125Z_full_tfidf",
+    "data/artifacts/20261205T074249Z_merge_full_mmbert_s42",
+    "data/artifacts/20261205T080341Z_merge_full_mmbert_s7",
+    "data/artifacts/20261205T085028Z_merge_full_xlmrl_s42",
+    "data/artifacts/20261205T093739Z_merge_full_xlmrl_s7"
+  ],
+  "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "bias": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bias_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "untuned": 0.806411769501851,
+  "nested_tuned": 0.8019865803591978,
+  "tuned_in_sample": 0.8104295494237584
+}
+blend dir: data/artifacts/blend_20261205T093742Z

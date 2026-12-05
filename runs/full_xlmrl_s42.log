@@ -1,0 +1,2 @@
+full_xlmrl_s42: OOF macro-F1 0.7962  per-class {'negative': 0.8759448643841707, 'neutral': 0.5714285714285714, 'positive': 0.9411293552262715}
+artifacts: data/artifacts/20261205T085028Z_merge_full_xlmrl_s42

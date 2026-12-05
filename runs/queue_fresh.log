@@ -1,0 +1,16 @@
+11:45:12 done fresh_tfidf
+CV macro-F1 0.7281 ± 0.0190  per-class {'negative': 0.8223263740945889, 'neutral': 0.44935972060535506, 'positive': 0.9124849458048976}
+11:45:12 start fresh_mmbert_s42_k0
+11:49:22 end fresh_mmbert_s42_k0 exit=0
+11:49:22 start fresh_mmbert_s42_k1
+11:53:29 end fresh_mmbert_s42_k1 exit=0
+11:53:29 start fresh_mmbert_s42_k2
+11:57:35 end fresh_mmbert_s42_k2 exit=0
+11:57:35 start fresh_mmbert_s42_k3
+12:01:41 end fresh_mmbert_s42_k3 exit=0
+12:01:41 start fresh_mmbert_s42_k4
+12:05:47 end fresh_mmbert_s42_k4 exit=0
+12:05:49 merged fresh_mmbert_s42
+fresh_mmbert_s42: OOF macro-F1 0.7855  per-class {'negative': 0.8767003071522598, 'neutral': 0.5452538631346578, 'positive': 0.9346392164701179}
+artifacts: data/artifacts/20261205T100549Z_merge_fresh_mmbert_s42
+12:05:49 start fresh_mmbert_s7_k0

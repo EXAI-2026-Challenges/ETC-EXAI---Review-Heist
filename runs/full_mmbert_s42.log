@@ -1,0 +1,2 @@
+full_mmbert_s42: OOF macro-F1 0.7854  per-class {'negative': 0.8717047451669596, 'neutral': 0.5504994450610433, 'positive': 0.9339453202953503}
+artifacts: data/artifacts/20261205T074249Z_merge_full_mmbert_s42

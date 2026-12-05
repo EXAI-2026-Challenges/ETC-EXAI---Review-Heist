@@ -1,0 +1,75 @@
+{
+  "name": "fresh_tfidf",
+  "status": "ok",
+  "start": "2026-12-05T09:44:43+00:00",
+  "end": "2026-12-05T09:45:12+00:00",
+  "git": {
+    "commit": "081a9ba3413732d68c5f587bae8235db81836be4",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "seed": 42,
+    "C": 4.0,
+    "char_range": [
+      2,
+      5
+    ],
+    "model": "tfidf_char+word_lr"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest_full/harvest.parquet",
+      "sha256": "91f52ceff78f1820692f3abc0f8072dcc8ac83dd5024094d04b76e8e7e831823"
+    },
+    "test": {
+      "path": "data/fresh/fresh_test.csv",
+      "sha256": "462a8b633730a3a4f72567a6a1e72330f141b53c665a0c1806815df9307058ed"
+    },
+    "folds": {
+      "path": "data/folds/folds_91f52ceff78f_s42.csv",
+      "sha256": "19b12a2cec5f425b5a744fc985b60fb6fe1c94f65332ce0e32ec67bb1226ed09"
+    }
+  },
+  "results": {
+    "cv": {
+      "macro_f1": 0.7280570135016138,
+      "per_class_f1": {
+        "negative": 0.8223263740945889,
+        "neutral": 0.44935972060535506,
+        "positive": 0.9124849458048976
+      },
+      "fold_macro_f1": {
+        "0": 0.7043393927693516,
+        "1": 0.7394095327532962,
+        "2": 0.7052079139459466,
+        "3": 0.7507363424073743,
+        "4": 0.737311917882618
+      },
+      "fold_macro_f1_std": 0.019033339980642952
+    },
+    "holdout": null,
+    "artifacts": "data/artifacts/20261205T094443Z_fresh_tfidf",
+    "n_train": 4094,
+    "label_counts": {
+      "positive": 2502,
+      "negative": 1143,
+      "neutral": 449
+    },
+    "script_mix": {
+      "train": {
+        "arabic_script": 0.1348314606741573,
+        "latin": 0.8866634098680997,
+        "both": 0.02149487054225696,
+        "arabizi_digits": 0.08695652173913043
+      },
+      "test": {
+        "arabic_script": 0.28169014084507044,
+        "latin": 0.7464788732394366,
+        "both": 0.028169014084507043,
+        "arabizi_digits": 0.07042253521126761
+      }
+    }
+  }
+}

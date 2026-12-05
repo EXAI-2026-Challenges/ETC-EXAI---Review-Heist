@@ -1,0 +1,78 @@
+{
+  "name": "full_mmbert_s7_k4",
+  "status": "ok",
+  "start": "2026-12-05T07:59:38+00:00",
+  "end": "2026-12-05T08:03:38+00:00",
+  "git": {
+    "commit": "081a9ba3413732d68c5f587bae8235db81836be4",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "allow_pretrained": true,
+    "model": "jhu-clsp/mmBERT-base",
+    "revision": "c5955035435e2bf121cde7f3c8863ef52ff35d82",
+    "trust_remote_code": false,
+    "harvest": "data/harvest_full/harvest.parquet",
+    "holdout": "",
+    "test": "data/kaggle/test.csv",
+    "fold_seed": 42,
+    "folds": [
+      4
+    ],
+    "seeds": [
+      7
+    ],
+    "epochs": 6,
+    "lr": 3e-05,
+    "batch": 32,
+    "max_len": 128,
+    "warmup": 0.1,
+    "label_smoothing": 0.05,
+    "class_weight": "sqrt",
+    "evals_per_epoch": 2,
+    "precision": "fp16",
+    "lora_r": 0,
+    "lora_alpha": 32,
+    "grad_ckpt": false,
+    "torch": "2.14.1+rocm7.2",
+    "transformers": "5.26.0",
+    "gpu": "AMD Radeon Graphics"
+  },
+  "data": {
+    "harvest": {
+      "path": "data/harvest_full/harvest.parquet",
+      "sha256": "91f52ceff78f1820692f3abc0f8072dcc8ac83dd5024094d04b76e8e7e831823"
+    },
+    "test": {
+      "path": "data/kaggle/test.csv",
+      "sha256": "26422221f5fef83bbfb17930000385fdd22785292aec3165c690ca5dc10e21f5"
+    }
+  },
+  "results": {
+    "max_len": 128,
+    "token_len_p95": 107.0,
+    "truncated_share": 0.03224230581338544,
+    "model_sha": "c5955035435e2bf121cde7f3c8863ef52ff35d82",
+    "vram_after_s7_f4_mb": 64,
+    "cv": {
+      "macro_f1": 0.7852249337167799,
+      "per_class_f1": {
+        "negative": 0.8629213483146068,
+        "neutral": 0.5542168674698795,
+        "positive": 0.9385365853658536
+      },
+      "folds": [
+        4
+      ],
+      "fold_macro_f1": {
+        "s7_f4": 0.7852249337167799
+      }
+    },
+    "timings_s": {
+      "s7_f4": 238.6
+    },
+    "artifacts": "data/artifacts/20261205T075938Z_full_mmbert_s7_k4"
+  }
+}
