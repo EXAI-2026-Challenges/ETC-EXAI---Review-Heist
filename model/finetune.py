@@ -88,6 +88,9 @@ def main() -> None:
     ap.add_argument("--holdout", default="data/harvest/holdout.parquet",
                     help='frozen holdout parquet, or "" to skip')
     ap.add_argument("--test", default="data/kaggle/test.csv")
+    ap.add_argument("--extra-train", default=None,
+                    help="parquet/csv (id, text, sentiment) added to the TRAINING part of every "
+                         "fold only, never validation (pseudo-labels); OOF stays on harvest rows")
     ap.add_argument("--fold-seed", type=int, default=42, help="must match the baseline's folds")
     ap.add_argument("--folds", type=int, nargs="*", default=None,
                     help="subset of folds to train (quick architecture check); default all")
@@ -151,6 +154,13 @@ def main() -> None:
             leak = set(ho["id"]) & set(tr["id"])
             if leak:
                 raise SystemExit(f"{len(leak)} holdout ids are also in the training harvest")
+        ex = load_harvest(a.extra_train) if a.extra_train else None
+        if ex is not None:
+            run.add_data("extra_train", a.extra_train)
+            if set(ex["id"]) & set(tr["id"]):
+                raise SystemExit("--extra-train ids overlap the harvest (validation leak)")
+            ex_y = ex["label"].map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
+            print(f"extra training rows per fold: {len(ex)} {ex['label'].value_counts().to_dict()}")
         folds = get_folds(tr, file_sha256(a.harvest), a.fold_seed)
         tr = tr.merge(folds[["id", "fold"]].astype({"id": str}), on="id", validate="one_to_one")
         y = tr["label"].map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
@@ -216,7 +226,10 @@ def main() -> None:
             for k in run_folds:
                 t0 = time.time()
                 trn, val = (tr["fold"] != k).to_numpy(), (tr["fold"] == k).to_numpy()
-                cw = torch.tensor(class_weights(y[trn], a.class_weight), dtype=torch.float)
+                trn_text, trn_y = list(tr.loc[trn, "text"]), y[trn]
+                if ex is not None:
+                    trn_text, trn_y = trn_text + list(ex["text"]), np.concatenate([trn_y, ex_y])
+                cw = torch.tensor(class_weights(trn_y, a.class_weight), dtype=torch.float)
                 if a.lora_r > 0:
                     model = lora_model(a, tok)
                 else:
@@ -226,7 +239,7 @@ def main() -> None:
                     if a.grad_ckpt:
                         model.gradient_checkpointing_enable(
                             gradient_checkpointing_kwargs={"use_reentrant": False})
-                steps_per_epoch = math.ceil(trn.sum() / a.batch)
+                steps_per_epoch = math.ceil(len(trn_y) / a.batch)
                 eval_every = max(1, steps_per_epoch // a.evals_per_epoch)
                 out_dir = ckpt_root / f"s{seed}_f{k}"
                 args = TrainingArguments(
@@ -245,7 +258,7 @@ def main() -> None:
                 )
                 trainer = WeightedTrainer(
                     model=model, args=args, class_weights=cw, smoothing=a.label_smoothing,
-                    train_dataset=DS(encode(tr.loc[trn, "text"]), y[trn]),
+                    train_dataset=DS(encode(trn_text), trn_y),
                     eval_dataset=DS(encode(tr.loc[val, "text"]), y[val]),
                     data_collator=DataCollatorWithPadding(tok), compute_metrics=metrics,
                 )

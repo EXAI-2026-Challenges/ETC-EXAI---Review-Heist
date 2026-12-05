@@ -2,6 +2,8 @@
 
 Copy everything below the line into the assistant that will build and run the Kaggle notebook.
 
+A ready-made notebook implementing all of it is `kaggle/experiments.ipynb` (resumable; uploads after every 5-fold run).
+
 ---
 
 You are running modelling experiments for a 3-class sentiment competition (negative / neutral / positive, metric **macro-F1**) on a Kaggle notebook with **2× NVIDIA T4 (16 GB each)**. The goal is to beat the current best blend **as measured by 5-fold out-of-fold (OOF) macro-F1 on fixed folds**, not by the public leaderboard (the public split is ~300 rows, noise ±0.03).
@@ -58,8 +60,8 @@ Each merged artifact dir is printed as `artifacts: data/artifacts/<stamp>_merge_
 2. **XLM-R large training variants**: `--epochs 8`; `--max-len 192`; `--lr 1.5e-5`; `--label-smoothing 0.1`; `--class-weight balanced` (watch neutral F1).
 3. **Stronger / different encoders** (fold 0 first, full 5-fold only if fold-0 macro-F1 ≥ 0.79):
    `microsoft/mdeberta-v3-base` (`--precision fp32 --lr 2e-5`), `intfloat/multilingual-e5-large` (`--lr 1e-5 --batch 16`), `almanach/camembertav2-base` was tried locally (OOF 0.771 but weaker on holdout: low priority), `cardiffnlp/twitter-xlm-roberta-large-2022` if available, `jhu-clsp/mmBERT-base` more seeds.
-4. **Task-adaptive pretraining (TAPT)**: continue MLM of `xlm-roberta-large` on all review text in `harvest.parquet` + `test.csv` (no labels; 2–3 epochs, 15% masking, lr 5e-5), save locally, then fine-tune from that checkpoint with `--model /kaggle/working/tapt_xlmrl --revision auto` (for a local dir, `auto` records `local-<sha256 of the weights>` as the revision; transformers ignores the revision for local paths).
-5. **Pseudo-labelling** (only after 1–4): take test rows where the current best blend's max prob ≥ 0.95, add them as extra training rows **only to the training part of each fold** (never to validation rows), retrain XLM-R large 5-fold, and compare OOF on the original rows only.
+4. **Task-adaptive pretraining (TAPT)** (`python -m model.tapt --model FacebookAI/xlm-roberta-large --out /kaggle/working/tapt_xlmrl`): continue MLM of `xlm-roberta-large` on all review text in `harvest.parquet` + `test.csv` (no labels; 2–3 epochs, 15% masking, lr 5e-5), save locally, then fine-tune from that checkpoint with `--model /kaggle/working/tapt_xlmrl --revision auto` (for a local dir, `auto` records `local-<sha256 of the weights>` as the revision; transformers ignores the revision for local paths).
+5. **Pseudo-labelling** (only after 1–4): for validation fold *k*, take test rows where the **fold-*k* models** of your XLM-R large runs (averaged; they never trained on fold *k*) have max prob ≥ 0.95 (`python -m model.pseudo_label <fold-k dirs...> --out data/pseudo/fold<k>.parquet`), add them **only to the training part of fold *k*** (`--extra-train data/pseudo/fold<k>.parquet`, never to validation rows), retrain XLM-R large 5-fold, and compare OOF on the original rows only. Pseudo-labels from the full 5-fold blend would leak validation-row information into training and inflate OOF.
 6. **Blend search** over all artifact dirs (yours + the 5 provided): `python -m model.tune <dirs...> [--weights ...]`. Choose the blend by **untuned and nested_tuned OOF**; prefer simpler/equal weights unless a weighted blend wins by > 0.003 OOF. Report the per-class F1 (neutral especially).
 
 ## Output (must do after every finished experiment)

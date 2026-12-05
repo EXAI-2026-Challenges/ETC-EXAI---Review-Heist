@@ -28,13 +28,17 @@ from model.data import CLASSES, load_harvest, load_test, script_mix
 from runlog import file_sha256, start_run
 
 
-def make_model(C: float = 4.0, char_range=(2, 5), seed: int = 42):
+def make_model(C: float = 4.0, char_range=(2, 5), seed: int = 42, analyzer: str = "char_wb",
+               word: bool = True):
+    """analyzer="char" (n-grams across word boundaries) without word n-grams is a second,
+    more diverse lexical blend member."""
+    char = TfidfVectorizer(analyzer=analyzer, ngram_range=char_range, min_df=2,
+                           sublinear_tf=True, lowercase=True, max_features=300_000)
     feats = make_union(
-        TfidfVectorizer(analyzer="char_wb", ngram_range=char_range, min_df=2,
-                        sublinear_tf=True, lowercase=True, max_features=300_000),
+        char,
         TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=2, sublinear_tf=True,
                         lowercase=True, token_pattern=r"(?u)\b\w+\b"),
-    )
+    ) if word else char
     clf = LogisticRegression(C=C, max_iter=3000, class_weight="balanced", random_state=seed)
     return make_pipeline(feats, clf)
 
@@ -63,12 +67,16 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--C", type=float, default=4.0)
     ap.add_argument("--name", default="baseline_tfidf_lr")
+    ap.add_argument("--analyzer", choices=["char_wb", "char"], default="char_wb")
+    ap.add_argument("--no-word", action="store_true", help="char n-grams only")
     ap.add_argument("--holdout", default=None,
                     help="frozen holdout parquet (model.holdout); scored by the full model")
     a = ap.parse_args()
 
     harvest_sha = file_sha256(a.harvest)
-    params = {"seed": a.seed, "C": a.C, "char_range": [2, 5], "model": "tfidf_char+word_lr"}
+    params = {"seed": a.seed, "C": a.C, "char_range": [2, 5], "analyzer": a.analyzer,
+              "model": "tfidf_char_lr" if a.no_word else "tfidf_char+word_lr"}
+    mk = dict(seed=a.seed, analyzer=a.analyzer, word=not a.no_word)
     with start_run(a.name, **params) as run:
         run.add_data("harvest", a.harvest)
         run.add_data("test", a.test)
@@ -78,13 +86,13 @@ def main() -> None:
         run.add_data("folds", folds_path(harvest_sha, a.seed))
 
         def fit_predict(xt, yt, xv):
-            m = make_model(a.C, seed=a.seed).fit(xt, yt)
+            m = make_model(a.C, **mk).fit(xt, yt)
             return probs_in_class_order(m, xv)
 
         oof, scores = run_cv(tr["id"], tr["text"], tr["label"], folds, fit_predict)
         out = ART_DIR / Path(run.path).stem
         save_oof(oof, out / "oof.parquet")
-        full = make_model(a.C, seed=a.seed).fit(tr["text"], tr["label"])
+        full = make_model(a.C, **mk).fit(tr["text"], tr["label"])
         save_test_probs(out, te["id"], probs_in_class_order(full, te["text"]))
         hold_scores = None
         if a.holdout:
