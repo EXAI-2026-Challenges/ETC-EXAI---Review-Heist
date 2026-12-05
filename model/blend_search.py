@@ -22,7 +22,7 @@ import numpy as np
 
 from model.artifacts import PCOLS, load_artifact
 from model.data import CLASSES
-from model.tune import _fast_macro_f1
+from model.tune import _fast_macro_f1, common_rows
 from runlog import start_run
 
 
@@ -36,9 +36,12 @@ def load_families(specs: list[str]) -> dict[str, list[str]]:
     return fams
 
 
-def search(fams: dict[str, list[str]], grid: list[float], min_gain: float) -> dict:
+def search(fams: dict[str, list[str]], grid: list[float], min_gain: float,
+           common_ids: bool = False) -> dict:
     members = [d for ds in fams.values() for d in ds]
     oofs = {d: load_artifact(d)[0].sort_values("id").reset_index(drop=True) for d in members}
+    if common_ids:
+        oofs = dict(zip(members, common_rows([oofs[d] for d in members]), strict=True))
     ids = oofs[members[0]]["id"].astype(str).to_numpy()
     for d in members[1:]:
         if not (oofs[d]["id"].astype(str).to_numpy() == ids).all():
@@ -71,7 +74,8 @@ def search(fams: dict[str, list[str]], grid: list[float], min_gain: float) -> di
         weights = {d: w for d, w in weights.items() if w > 0}
     else:
         weights = dict.fromkeys(members, 1.0)
-    return {"mode": "weighted" if use else "equal", "equal": equal, "nested_weighted": nested,
+    return {"mode": "weighted" if use else "equal", "oof_rows": len(y), "equal": equal,
+            "nested_weighted": nested,
             "in_sample_weighted": score(w_all, everything), "min_gain": min_gain,
             "family_weights": dict(zip(fams, map(float, w_all), strict=True)), "families": fams,
             "members": list(weights), "weights": [round(float(w), 6) for w in weights.values()]}
@@ -83,10 +87,13 @@ def main() -> None:
     ap.add_argument("--grid", type=float, nargs="+", default=[0, 0.5, 1, 1.5, 2])
     ap.add_argument("--min-gain", type=float, default=0.002)
     ap.add_argument("--out", default="data/blend_search.json")
+    ap.add_argument("--common-ids", action="store_true",
+                    help="search on the OOF ids all members share (members on extended folds)")
     a = ap.parse_args()
     fams = load_families(a.family)
-    with start_run("blend_search", families=fams, grid=a.grid, min_gain=a.min_gain) as run:
-        res = search(fams, a.grid, a.min_gain)
+    with start_run("blend_search", families=fams, grid=a.grid, min_gain=a.min_gain,
+                   common_ids=a.common_ids) as run:
+        res = search(fams, a.grid, a.min_gain, a.common_ids)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(res, indent=2))
         run.log(**res)

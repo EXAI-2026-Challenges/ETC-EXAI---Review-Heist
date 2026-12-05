@@ -35,6 +35,13 @@ def blend(frames: list[pd.DataFrame], weights: list[float]) -> pd.DataFrame:
     return base
 
 
+def common_rows(frames: list[pd.DataFrame]) -> list[pd.DataFrame]:
+    """Restrict id-sorted OOF frames to the ids every frame has (members trained on harvests of
+    different sizes but on extended folds, see model.extend_folds)."""
+    ids = set.intersection(*(set(f["id"].astype(str)) for f in frames))
+    return [f[f["id"].astype(str).isin(ids)].reset_index(drop=True) for f in frames]
+
+
 def apply_bias(p: np.ndarray, bias) -> np.ndarray:
     return np.array(CLASSES)[(np.log(np.clip(p, 1e-9, 1)) + np.asarray(bias)).argmax(1)]
 
@@ -76,12 +83,18 @@ def main() -> None:
     ap.add_argument("artifacts", nargs="+")
     ap.add_argument("--weights", type=float, nargs="*")
     ap.add_argument("--no-bias", action="store_true")
+    ap.add_argument("--common-ids", action="store_true",
+                    help="score and blend OOF on the ids all members share (test is unaffected)")
     a = ap.parse_args()
     weights = a.weights or [1.0] * len(a.artifacts)
 
-    with start_run("tune_blend", artifacts=a.artifacts, weights=weights) as run:
+    with start_run("tune_blend", artifacts=a.artifacts, weights=weights,
+                   common_ids=a.common_ids) as run:
         loaded = [load_artifact(d) for d in a.artifacts]
         oofs = [o.sort_values("id").reset_index(drop=True) for o, _ in loaded]
+        if a.common_ids:
+            oofs = common_rows(oofs)
+            print(f"common ids: {len(oofs[0])} OOF rows")
         tests = [t.sort_values("id").reset_index(drop=True) for _, t in loaded]
         for d, o in zip(a.artifacts, oofs, strict=True):
             score = macro_f1(o["label"], apply_bias(o[PCOLS].to_numpy(), [0, 0, 0]))
@@ -97,7 +110,7 @@ def main() -> None:
         out.mkdir(parents=True, exist_ok=True)
         oof.to_parquet(out / "oof.parquet", index=False)
         test.to_parquet(out / "test_probs.parquet", index=False)
-        spec = {"artifacts": a.artifacts, "weights": weights, "bias": bias,
+        spec = {"artifacts": a.artifacts, "weights": weights, "bias": bias, "oof_rows": len(oof),
                 "bias_order": CLASSES, **nested, "tuned_in_sample": tuned_in_sample}
         holds = [load_holdout(d) for d in a.artifacts]
         if all(h is not None for h in holds):

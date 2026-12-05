@@ -1,0 +1,54 @@
+{
+  "name": "extend_folds",
+  "status": "ok",
+  "start": "2026-12-05T21:36:08+00:00",
+  "end": "2026-12-05T21:36:08+00:00",
+  "git": {
+    "commit": "0730b79d1fd717d0ef2e81d0a00544794194d9ce",
+    "dirty": true
+  },
+  "python": "3.11.15",
+  "uv_lock_sha256": "429e83f1086a14c33c0ead600f832464853bcb14eb22d3dcf9d6dac7ed51de72",
+  "params": {
+    "old_folds": "data/folds/folds_91f52ceff78f_s42.csv",
+    "old_harvest": "data/harvest_full/harvest.parquet",
+    "harvest": "data/harvest_full/harvest_4449.parquet",
+    "seed": 42
+  },
+  "data": {
+    "old_harvest": {
+      "path": "data/harvest_full/harvest.parquet",
+      "sha256": "91f52ceff78f1820692f3abc0f8072dcc8ac83dd5024094d04b76e8e7e831823"
+    },
+    "harvest": {
+      "path": "data/harvest_full/harvest_4449.parquet",
+      "sha256": "eba533d3aadc7bb780403c12b1a079b15b7d56126ab3257d3844d86f6b12b300"
+    }
+  },
+  "results": {
+    "folds": "data/folds/folds_eba533d3aadc_s42.csv",
+    "per_fold_label_counts": {
+      "negative": {
+        "0": 248,
+        "1": 248,
+        "2": 248,
+        "3": 248,
+        "4": 247
+      },
+      "neutral": {
+        "0": 97,
+        "1": 96,
+        "2": 97,
+        "3": 97,
+        "4": 97
+      },
+      "positive": {
+        "0": 545,
+        "1": 546,
+        "2": 545,
+        "3": 545,
+        "4": 545
+      }
+    }
+  }
+}

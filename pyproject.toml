@@ -39,4 +39,6 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # notebook sources: cell-style imports, one-liners and long lines are fine there
 "kaggle/src/*.py" = ["E401", "E402", "E501", "E701", "E702", "E731", "I001", "B905"]
+# run script adapted from kaggle/src/next.py, same style
+"gpu/run_full.py" = ["E501", "E701", "E702", "E731", "B905"]
 "kaggle/*.ipynb" = ["E401", "E402", "E501", "E701", "E702", "E731", "I001", "B905"]  # generated from kaggle/src

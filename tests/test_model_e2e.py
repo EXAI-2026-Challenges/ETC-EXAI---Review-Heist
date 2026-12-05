@@ -118,3 +118,25 @@ def test_fast_f1_matches_sklearn():
     p[p == 1] = 0  # a class never predicted
     c = np.array(CLASSES)
     assert abs(_fast_macro_f1(y, p) - macro_f1(c[y], c[p])) < 1e-12
+
+
+def test_common_ids_blend(workdir, monkeypatch):
+    """Members with different OOF row sets (extended folds) blend on their shared ids."""
+    cli(monkeypatch, baseline, "--name", "a")
+    a = next((workdir / "data/artifacts").glob("*_a"))
+    b = workdir / "data/artifacts/b"
+    b.mkdir()
+    oof = pd.read_parquet(a / "oof.parquet")
+    extra = oof.head(5).assign(id=[f"new{i}" for i in range(5)])
+    pd.concat([oof, extra]).to_parquet(b / "oof.parquet", index=False)
+    (b / "test_probs.parquet").write_bytes((a / "test_probs.parquet").read_bytes())
+
+    with pytest.raises(ValueError, match="ids"):
+        cli(monkeypatch, tune, str(a), str(b))
+    cli(monkeypatch, blend_search, "--common-ids", "--family", f"a={a}", "--family", f"b={b}",
+        "--out", "bs.json")
+    assert json.loads((workdir / "bs.json").read_text())["oof_rows"] == len(oof)
+    cli(monkeypatch, tune, "--common-ids", str(a), str(b))
+    blend_dir = sorted((workdir / "data/artifacts").glob("blend_*"))[-1]
+    spec = json.loads((blend_dir / "tune.json").read_text())
+    assert spec["oof_rows"] == len(oof) == len(pd.read_parquet(blend_dir / "oof.parquet"))
